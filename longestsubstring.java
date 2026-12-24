@@ -3,20 +3,17 @@ import java.util.*;
 public class longestsubstring {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        String s = "ababcd";
-        HashMap<Character, Integer> hp = new HashMap<>();
-        int count = 0;
-        int max = Integer.MIN_VALUE;
+        String s = "abcabcbb";
+        HashSet<Character> hp = new HashSet<>();
+        int j = 0;
+        int max = 0;
         for (int i = 0; i < s.length(); i++) {
-            if (hp.containsKey(s.charAt(i))) {
-                count = 0;
-                hp.clear();
-
+            while (hp.contains(s.charAt(i))) {
+                hp.remove(s.charAt(j));
+                j++;
             }
-            hp.put(s.charAt(i), 1);
-            count++;
-
-            max = Math.max(count, max);
+            hp.add(s.charAt(i));
+            max = Math.max(i - j + 1, max);
         }
         System.out.println(max);
     }
