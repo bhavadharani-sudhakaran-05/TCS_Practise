@@ -18,7 +18,7 @@ public class dupli {
         if (arr[arr.length - 2] != arr[arr.length - 1]) {
             arr[k] = arr[arr.length - 1];
         }
-        for (int l = 0; l < k; l++) {
+        for (int l = 0; l <= k; l++) {
             System.out.print(arr[l] + " ");
         }
     }
