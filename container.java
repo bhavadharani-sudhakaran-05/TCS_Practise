@@ -11,8 +11,11 @@ public class container {
             int area = Math.min(arr[left], arr[right]);
             area = area * (right - left);
             max = Math.max(area, max);
-            left++;
-            right--;
+            if (arr[left] < arr[right]) {
+                left++;
+            } else {
+                right--;
+            }
         }
         System.out.println(max);
     }
